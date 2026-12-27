@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Builds fast.so next to this file. Needs gcc.
+set -euo pipefail
+cd "$(dirname "$0")"
+gcc -O3 -march=x86-64-v3 -fno-math-errno -Wall -Wextra -fopenmp -shared -fPIC fast.c light.c glow.c coarse.c -lm -o fast.new
+mv fast.new fast.so       # apps that are running keep the old one

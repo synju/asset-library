@@ -1,0 +1,4 @@
+#!/bin/sh
+# Shows a droid in our own viewer, part of the engine: view [hask]
+here="$(dirname "$(readlink -f "$0")")"
+exec ~/Projects/engine/build/model_viewer "$here/parts/${1:-hask}" --joint neck:z:-70:70

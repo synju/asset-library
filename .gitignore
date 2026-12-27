@@ -1,0 +1,9 @@
+# Made from the rest, see README.md
+/parts/
+/droids/parts/
+__pycache__/
+*.so
+*.new
+
+# Blender's own backups
+*.blend[0-9]
