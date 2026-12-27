@@ -24,6 +24,7 @@ def part(name, step=0.1):
 def make(step=0.2, only=None):
     d = Body("Hask", dict(main=ORANGE, second=STEEL, third=(0.70, 0.36, 0.03)), INKS, 0.16, step, glow=(0.15, 1.0, 0.42))
     d.coats = COATS
+    d.names = rescue_head.NAMES
     for part in (only,) if only else (head, trunk, arm, leg):
         part(d)
     return d

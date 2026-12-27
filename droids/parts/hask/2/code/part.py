@@ -7,7 +7,7 @@ as in Corner in the engine's platform.h, then three numbers of corners for each 
 in metres: `bones` (parent, place), `gears` (what it spins with, how much faster), `cables` (bones that are soft: from
 a on their parent to b on another bone, which way they bow, how long, which way they go into b; their corners are those of a straight one along z), `joints` (what the viewer's keys
 move: bone, axis, degrees; with a heading and a name there is a slider for it too), `looks` (see `looks_of`), `groups` (one bone,
-one look: first number, how many), `screens`. Corners are measured from the middle of their bone.
+one look, one piece: first number, how many), `pieces` (heading, name: what the viewer can switch off; a group without one has -1), `screens`. Corners are measured from the middle of their bone.
 """
 
 import json
@@ -100,7 +100,7 @@ def write(d, rig, path):
             name = next(n for n, one in d.looks.items() if one == look)
             if name not in looks:
                 looks.append(name)
-            groups.append(dict(bone=thing.parent_bone, look=looks.index(name), first=many, many=mine.size))
+            groups.append(dict(bone=thing.parent_bone, look=looks.index(name), first=many, many=mine.size, piece=int(thing["pieces"][k])))
             triangles.append(mine.astype("<u4"))
             many += mine.size
         corners.append(part)
@@ -116,7 +116,7 @@ def write(d, rig, path):
             screens.append(dict(look=looks.index(name), wide=strip.shape[1], high=one["frames"][0].high, frames=len(one["frames"]), rate=one["rate"], at=one["at"], size=one["size"]))
             lit += dots.tobytes()
     seed = d.at % 8
-    words = dict(corners=len(corners), numbers=int(many), groups=groups, screens=screens, looks=[dict(look_of(d, n), name=n, seed=seed + k) for k, n in enumerate(looks)],
+    words = dict(corners=len(corners), numbers=int(many), groups=groups, pieces=d.names, screens=screens, looks=[dict(look_of(d, n), name=n, seed=seed + k) for k, n in enumerate(looks)],
                  bones={n: dict(parent=p, at=[float(t) / 100 for t in at]) for n, (p, at) in d.bones.items()}, gears={n: dict(of=p, times=t) for n, (p, t) in d.gears.items()},
                  cables={n: dict(to=to, a=list(a / 100), b=list(b / 100), bow=list(bow), long=long / 100, into=[float(t) for t in into]) for n, (to, a, b, bow, long, into) in d.bends.items()},
                  joints=[dict(zip(("bone", "axis", "least", "most", "group", "name"), one)) for one in d.joints])

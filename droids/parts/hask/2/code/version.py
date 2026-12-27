@@ -17,5 +17,6 @@ if __name__ == "__main__":
     last = newest(Path(__file__).resolve().parent / "parts" / sys.argv[1])
     new, half = last.with_name(str(int(last.name) + 1)), last.with_name("new")
     subprocess.run(["cp", "-a", "--reflink=auto", last, half], check=True)          # takes no room until something in it changes
+    (half / "name").unlink(missing_ok=True)                      # what the user called the other one, in the viewer
     half.rename(new)                                             # the viewer only ever sees a whole one
     print("Version", new.name)

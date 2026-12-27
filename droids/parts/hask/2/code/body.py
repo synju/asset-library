@@ -126,10 +126,16 @@ class Body(Droid):
         self.bone, self.pistons, self.gears, self.screens, self.font, self.machined = None, [], {}, {}, {}, set()
         self.raised = {}                                         # bones whose pieces are drawn lower than they are, and how far
         self.bends = {}                                          # the cables, see there
+        self.names, self.piece = [], -1                           # what can be switched off in the viewer: (heading, name), in its order; which of them is being made, see called()
         self.joints = []                                         # what can be moved by hand: bone, axis, least and most degrees; then a heading and a name, for a slider
 
     def on(self, bone):
         self.bone = bone
+        return self
+
+    def called(self, name):
+        """What is made from here on belongs to the piece with this name, one of self.names."""
+        self.piece = [one for _, one in self.names].index(name)
         return self
 
     def look(self, name):
@@ -174,11 +180,11 @@ class Body(Droid):
     def put(self, points, faces, look, pair=False, normals=None):
         points = np.asarray(points, float)
         other = points * (-1, 1, 1), [f[::-1] for f in faces], None if normals is None else normals * (-1, 1, 1)
-        self.made.setdefault((self.bone, look), []).append((points, faces, normals))
+        self.made.setdefault((self.bone, look, self.piece), []).append((points, faces, normals))
         if self.bone.endswith(".L"):
-            self.made.setdefault((self.bone[:-1] + "R", look), []).append(other)
+            self.made.setdefault((self.bone[:-1] + "R", look, self.piece), []).append(other)
         elif pair:
-            self.made[self.bone, look].append(other)
+            self.made[self.bone, look, self.piece].append(other)
 
     # ---- shapes find their own box
     def solid(self, shape, look, box=None, coarse=1.0, pair=False):
@@ -316,7 +322,7 @@ class Body(Droid):
         f = frame(n, up)
         points = np.array(at) + flat[:, :1] * f[0] + flat[:, 1:] * f[1] + out * f[2]
         self.shape = shape
-        self.made.setdefault((bone, look), []).append((points, faces, None))
+        self.made.setdefault((bone, look, self.piece), []).append((points, faces, None))
 
     def sticker(self, outline, at, way, look, up=UP, out=0.02):
         """A flat thing glued on: an outline [(sideways, up)]."""
@@ -400,15 +406,15 @@ class Body(Droid):
             one.id, one.bone_target, one.transform_type, one.rotation_mode, one.transform_space = rig, of, "ROT_Z", "SWING_TWIST_Z", "LOCAL_SPACE"
             drive.expression = f"turn * {ratio}"
         by_bone = {}
-        for (bone, look), parts in self.made.items():
-            by_bone.setdefault(bone, []).append((look, parts))
+        for (bone, look, piece), parts in self.made.items():
+            by_bone.setdefault(bone, []).append((look, piece, parts))
         total = 0
         for bone, kinds in by_bone.items():
             pivot = np.array(bones[bone][1], float)
             points, faces, normals, which, start = [], [], [], [], 0
             worns = []
             data = bpy.data.meshes.new(bone)
-            for k, (look, parts) in enumerate(kinds):
+            for k, (look, _, parts) in enumerate(kinds):
                 data.materials.append(self.look(look))
                 for p, f, n in parts:
                     points.append((p + (0, 0, self.raised.get(bone, 0)) - pivot) / 100)
@@ -433,6 +439,7 @@ class Body(Droid):
             thing = bpy.data.objects.new(f"{self.name} {bone}", data)
             scene.collection.objects.link(thing)
             thing.parent, thing.parent_type, thing.parent_bone = rig, "BONE", bone
+            thing["pieces"] = [piece for _, piece, _ in kinds]    # which one each of its materials belongs to
             bpy.context.view_layer.update()
             thing.matrix_world = Matrix.Translation(Vector(pivot) / 100)
             total += len(faces)

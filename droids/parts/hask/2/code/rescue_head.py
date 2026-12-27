@@ -10,6 +10,11 @@ COATS = {"main": dict(tone=(0.62, 0.17, 0.018), grain=True), "plastic": dict(ton
          "orange": dict(tone=(0.60, 0.16, 0.012), wear=0.3)}
 
 
+# What the viewer lists, and can switch off. Screws belong to what they hold.
+NAMES = [*(("Head", one) for one in ("Orange cap", "Side frames", "Camera box", "Cameras", "Screen", "Upper roller", "Lower roller", "Roller mounts", "Jaw", "Cheek heat sinks",
+                                     "Side tubes", "Back arms", "Battery box", "Red buttons", "Antennas", "Back heat sink", "Black skull")),
+         *(("Neck", one) for one in ("Top plate", "Hanger", "Tilt motor", "Yoke", "Axle", "Brackets", "Spine", "Throat plates", "Throat rails", "Turning motors", "Toothed ring", "Cables", "Cable clamps"))]
+
 HOLE = (0, 4.6, 174.7)           # right through the head, from side to side
 # The lower edge of the cap, seen from the side, front to back. The metal below keeps this far from it, all along; both end as far out.
 SEAM, GAP, FLUSH = [(-9.7, 175.75), (-6.9, 175.9), (-3.9, 179.4), (-1.0, 181.5), (11.4, 181.7)], 0.20, 6.9
@@ -58,7 +63,7 @@ def head(d):
 
 
 def cap(d):
-    skull_(d)
+    skull_(d).called("Orange cap")
     # Flat plates: a sloping front, a level top, sides that lean in and reach down beside the camera.
     side = [(-10.5, 180.9, 0.3), (-9.6, 182.2), (-4.4, 186.0), (3.8, 186.5), (6.8, 184.9), (9.0, 182.9), (11.4, 182.4, 0.2), (*SEAM[-1], 0.1), *SEAM[-2:0:-1], (*SEAM[0], 0.3), (-10.6, 176.6, 0.3)]
     whole = form(twin([(3.5, 186.8, 0.4), (4.4, 186.2, 0.3), (6.3, 182.9, 0.3), (6.9, 182.0, 0.2), (6.9, 175.0, 0.1)]), side, twin([(5.8, 11.6), (FLUSH, 9.9), (FLUSH, -9.7), (6.5, -10.8)]), 0.16, 0.4)
@@ -83,11 +88,12 @@ def slit(d, at, rim, a, b, lean, look):
 
 
 def face(d):
-    skull_(d)
+    skull_(d).called("Camera box")
     # The camera: a black box with two eyes, one above the other, on its right.
     box = form(twin([(5.65, 180.9, 0.5), (5.65, 175.8, 0.7)]), [(-11.7, 180.7, 0.5), (-6, 180.9), (-6, 175.8), (-11.7, 175.8, 0.5)], twin([(5.65, -6), (5.65, -11.7, 0.6)]), 0.3)
     split = side_of((1, 0, 0), -2.75)
     d.shell(box, [("gun", split), ("gun", outside(split))], gap=0.10, thick=0.25)
+    d.called("Cameras")
     for z in (179.62, 177.08):                                    # two cameras, each in a housing of its own
         at = (-4.2, -11.7, z)
         d.lathe([(0, -0.3), (1.06, -0.3), (1.06, 0.12), (0.98, 0.20), (0.90, 0.20), (0.90, 0.55), (0.84, 0.62), (0.76, 0.62), (0.70, 0.30), (0.62, 0.22), (0.60, 0.05), (0, 0.05)], at, FRONT, "gun", 72, 0.03)
@@ -95,9 +101,11 @@ def face(d):
         d.lathe([(0.40, 0.04), (0.61, 0.04), (0.61, 0.12), (0.40, 0.07)], at, FRONT, "cast", 56, 0.01)
         d.lathe([(0, 0.03), (0.42, 0.03), (0.36, 0.11), (0.2, 0.16), (0, 0.18)], at, FRONT, "screen", 48, 0.0)
         d.lathe([(0, 0.15), (0.69, 0.15), (0.62, 0.27), (0.42, 0.37), (0.2, 0.42), (0, 0.43)], at, FRONT, "glass", 56, 0.0)
+    d.called("Camera box")
     for x, z in ((-1.98, 180.0), (4.98, 180.0), (4.98, 176.6), (-1.98, 176.6)):
         screw(d, (x, -20, z), FRONT, 0.24)
     # Its screen: LEDs behind glass, in a raised frame.
+    d.called("Screen")
     x, z, w, h = 1.5, 178.3, 5.2, 2.9
     d.solid(hollow(block((x, -11.75, z), (w / 2 + 0.28, 0.26, h / 2 + 0.28), 0.16), block((x, -12.2, z), (w / 2 + 0.06, 0.6, h / 2 + 0.06), 0.1), k=0.08), "cast")
     frames, there, size = display.vitals(), ((x - w / 2) / 100, (z - h / 2 + LIFT - TILT[2]) / 100), (w / 100, h / 100)
@@ -105,19 +113,28 @@ def face(d):
     d.beam((x, -11.72, z), (w / 2 + 0.1, h / 2 + 0.1, 0.05), "screen", bev=0)
     d.beam((x, -11.76, z), (w / 2, h / 2, 0.05), "vitals", bev=0)
     # Under it, one thing hung from another: block, roller, block, roller.
+    d.called("Roller mounts")
     d.shell(form(twin([(5.0, 176.0), (5.0, 174.15, 0.4)]), [(-11.0, 176.0), (-5.0, 176.0), (-5.0, 174.15), (-10.6, 174.15)], None, 0.3), [("gun", None)])
     d.beam((-5.2, -10.8, 174.6), (0.9, 0.35, 0.9), "gun", bev=0.12)
     d.beam((-6.2, -10.8, 174.6), (0.25, 0.75, 0.7), "gun", bev=0.12)
+    d.called("Upper roller")
     d.lathe([(0, -5.6), (1.8, -5.8), (2.05, -5.5), (2.05, -3.6), (1.9, -3.5), (1.9, 3.5), (2.05, 3.6), (2.05, 5.5), (1.8, 5.8), (0, 5.6)], (0, -10.2, 172.3), LEFT, "gun", 72, 0.08)
     slit(d, (0, -10.2, 172.3), [(1.22, 5.5), (1.5, 5.5), (1.5, 6.1), (1.22, 6.1)], 5.5, 5.94, 0, "gun")
+    d.called("Roller mounts")
     d.shell(form(twin([(3.1, 171.4), (3.1, 168.4)]), [(-10.9, 171.2), (-6.0, 171.2), (-5.2, 168.4), (-10.4, 168.6)], None, 0.3), [("gun", None)])
+    d.called("Lower roller")
     d.lathe([(0, -3.8), (1.8, -4.2), (2.05, -3.9), (2.05, 3.9), (1.8, 4.2), (0, 3.8)], (0, -9.6, 167.2), LEFT, "gun", 72, 0.08)
     slit(d, (0, -9.6, 167.2), [(1.45, 4.1), (1.9, 4.1), (1.9, 4.8), (1.65, 5.1), (1.45, 5.1)], 4.1, 4.92, 30, "orange")
     d.shape = drum((0, -9.6, 167.2), LEFT, -4.2, 4.2, 2.05, 0.1)
     d.letters("GP", (2.4, -20, 167.6), FRONT, 0.75, "white")
+    d.called("Jaw")
     # What holds that stack to the skull.
     skull = form(twin([(4.7, 175.6), (4.9, 173.4), (4.4, 170.9), (3.1, 169.5), (3.1, 168.0)]), [(-9.0, 175.6), (3.0, 176), (1.0, 171.0), (-5.4, 167.4), (-8.6, 168.4)], None, 0.4)
-    d.solid(hollow(skull, drum(HOLE, LEFT, -20, 20, 1.45, 0), k=0.05), "gun")
+    # It stops short of the plate that the skull stands on (see neck), with a gap between them right across. Above that it
+    # goes no further back either: it is a little wider than the skull there, and would stick out as a bump.
+    skull = hollow(skull, block((0, 4.3, 169.65), (8, 5.0, 8.5), 0.12), k=0.12)
+    d.solid(hollow(skull, drum(HOLE, LEFT, -20, 20, 1.45, 0), k=0.05), "gun", coarse=0.5)
+    d.called("Roller mounts")
     for s in (1, -1):
         d.plate([(-9.4, 175.2), (-6.0, 175.2), (-6.0, 173.8), (-7.6, 173.0), (-8.0, 170.6), (-9.2, 170.6), (-9.6, 173.0)], 4.0 * s, 5.1 * s, "cast", reach=0.3)
 
@@ -130,6 +147,7 @@ def sides_(d):
     holes = [[(1.5, 180.45), (6.0, 180.5), (3.8, 178.5)], [(7.2, 180.5), (8.4, 180.5), (8.4, 178.9), (5.3, 178.4)], [(-1.2, 179.3), (-0.2, 179.9), (2.5, 178.1), (0.8, 177.2), (-1.2, 177.3)], [(-4.2, 175.3), (-2.3, 175.7), (-2.3, 174.3), (-4.2, 173.8)], [(-1.2, 176.3), (1.2, 176.1), (1.0, 174.1), (-1.2, 173.2)]]
     pane = [(-5.65, 176.2), (-4.3, 176.2), (-2.25, 178.9), (-3.45, 178.8)]
     for s in (1, -1):
+        d.called("Side frames")
         d.plate(line, 5.0 * s, 6.2 * s, "second", bevel=0.10)
         d.plate(line, 6.2 * s, FLUSH * s, "second", [*holes, pane], bevel=0.10, reach=0.4)
         for hole in (*holes, pane):                               # black at the bottom of each, a little larger than the hole
@@ -138,13 +156,16 @@ def sides_(d):
         for y, z in ((9.3, 180.7), (9.3, 178.95), (0.4, 180.68), (-8.8, 174.98), (-6.3, 174.98), (-3.0, 172.3), (0.3, 172.2)):
             screw(d, (FLUSH * s, y, z), (s, 0, 0), 0.22, stick=False)
         # A heat sink ahead of it, at the cheek: between the roller and the frame, touching neither.
+        d.called("Cheek heat sinks")
         d.plate([(-7.85, 171.05), (-5.45, 171.05), (-5.45, 174.18), (-7.85, 174.18)], 4.3 * s, 5.75 * s, "steel", bevel=0.05, reach=0.12)
         for k in range(6):
             d.beam((6.29 * s, -6.65, 173.96 - 0.54 * k), (1.14, 0.10, 0.61), "steel", (s, 0, 0), bev=0.03)
         # One end of the hole through the head: a steel sleeve in a black collar.
+        d.called("Side tubes")
         at = (0, *HOLE[1:])
         d.lathe([(2.15, 4.0), (2.15, 5.45), (1.45, 5.45), (1.45, 4.0)], at, (s, 0, 0), "gun", 72, 0.08)
         d.lathe([(1.45, 5.3), (1.72, 5.4), (1.72, 5.62), (1.30, 5.62), (1.30, 0)], at, (s, 0, 0), "steel", 72, 0.05)
+        d.called("Back arms")
         d.plate([(6.7, 178.0), (9.6, 178.4), (10.3, 175.6), (11.2, 172.6), (10.4, 171.5), (9.2, 172.0), (7.7, 173.2), (6.9, 175.0)], 4.4 * s, 5.6 * s, "second", bevel=0.14, reach=0.8)
         for y, z in ((8.85, 175.85), (9.5, 173.4)):             # two bolts, each on a raised pad, into the end of the heat sink behind
             d.lathe([(0, 0), (0.82, 0), (0.82, 0.22), (0, 0.22)], (5.5 * s, y, z), (s, 0, 0), "second", 72, 0.05)
@@ -193,32 +214,44 @@ def aerial(d, at):
 
 
 def back(d):
-    skull_(d)
+    skull_(d).called("Battery box")
     # A black battery under the back of the cap, fins under that, the aerial at its corner.
-    box = form(twin([(5.7, 182.2, 0.4), (5.7, 177.0, 0.4)]), [(7.0, 182.2), (12.6, 182.2, 0.5), (12.9, 177.0, 0.4), (7.0, 177.0)], twin([(5.7, 6), (5.7, 12.9, 0.8)]), 0.3)
+    # Its top follows the lower edge of the cap, with the same gap as at the sides.
+    under = lambda y: float(np.interp(y, *zip(*SEAM[-2:]))) - GAP
+    box = form(twin([(5.7, 183.0), (5.7, 177.0, 0.4)]), [(7.0, under(7.0)), (12.6, under(11.4), 0.3), (12.9, 177.0, 0.4), (7.0, 177.0)], twin([(5.7, 6), (5.7, 12.9, 0.8)]), 0.3)
     d.shell(box, [("gun", None)])
-    d.sticker([(-1.7, -1.05), (1.7, -1.05), (1.7, 1.05), (-1.7, 1.05)], (1.3, 24, 179.9), BACK, "white")
-    d.sticker([(-0.55, -0.45), (0.55, -0.45), (0, 0.55)], (2.2, 24, 179.9), BACK, "orange", out=0.05)
-    d.sticker([(-0.75, -0.4), (0.75, -0.4), (0.75, 0.4), (-0.75, 0.4)], (0.6, 24, 179.9), BACK, "ink", out=0.05)
+    d.sticker([(-1.7, -1.05), (1.7, -1.05), (1.7, 1.05), (-1.7, 1.05)], (1.3, 24, 179.55), BACK, "white")
+    d.sticker([(-0.55, -0.45), (0.55, -0.45), (0, 0.55)], (2.2, 24, 179.55), BACK, "orange", out=0.05)
+    d.sticker([(-0.75, -0.4), (0.75, -0.4), (0.75, 0.4), (-0.75, 0.4)], (0.6, 24, 179.55), BACK, "ink", out=0.05)
     for x in (-4.75, 4.75):
-        for z in (181.35, 177.95):
+        for z in (180.65, 177.95):
             screw(d, (x, 24, z), BACK, 0.285)
     # A heat sink between the two arms (they start at 4.4): its plate reaches from one to the other and is bolted to both, its fins are clear of them.
+    d.called("Back heat sink")
     d.beam((0, 8.75, 174.1), (4.42, 2.7, 1.5), "steel", BACK, bev=0.08)
     for k in range(5):
         d.beam((0, 10.75, 176.2 - 1.0 * k), (4.05, 0.20, 1.35), "steel", BACK, bev=0.05)
     before = {key: len(parts) for key, parts in d.made.items()}
+    d.called("Red buttons")
     for z in (178.95, 177.90):                                    # two red buttons under the aerial, each in a steel collar on the box
         p, n = d.hit((24, 11.25, z), LEFT)
         d.lathe([(0, -0.2), (0.42, -0.2), (0.42, 0.14), (0.34, 0.18), (0, 0.18)], p, n, "steel", 48, 0.02)
         d.lathe([(0, 0), (0.31, 0), (0.31, 0.46), (0, 0.50)], p, n, "wire0", 48, 0.06)
-    aerial(d, np.array((7.6, 11.3, 180.75)))
+    d.called("Antennas")
+    aerial(d, np.array((7.6, 11.3, 180.4)))
     skull_(d)
     for key, parts in d.made.items():                             # the same on the other side
         if key[0] == d.bone:
             parts += [(p * (-1, 1, 1), [f[::-1] for f in faces], None if n is None else n * (-1, 1, 1)) for p, faces, n in parts[before.get(key, 0):]]
-    skull = form(twin([(4.8, 184.0), (5.6, 181.0), (5.2, 176.0), (4.6, 171.6)]), [(-6.4, 181.0), (0, 184.0), (8.6, 182.4), (9.0, 173.0), (6.0, 171.0), (-3.0, 171.0), (-6.4, 175.4)], None, 0.4)
-    d.solid(hollow(skull, drum(HOLE, LEFT, -20, 20, 1.45, 0), k=0.05), "gun", coarse=1.3)
+    d.called("Black skull")
+    # The block under its back, that the cables end in, is part of the same outline: its back is straight all the way down.
+    skull = form(twin([(4.8, 184.0), (5.6, 181.0), (5.2, 176.0), (4.7, 172.6), (4.7, 170.5, 0.2)]), [(-6.4, 181.0), (0, 184.0), (8.6, 182.4), (8.9, 173.0), (8.9, 170.5, 0.3), (6.1, 170.5, 0.3), (6.1, 171.6), (-3.46, 171.6), (-6.4, 175.4)], None, 0.3)
+    # That block and the soft inner corner before it stay clear of the neck's plate.
+    skull = hollow(skull, block((0, 2.55, 169.75), (8, 3.5, 1.5), 0.05), k=0.1)
+    # And the foot it stands on that plate with: the plate's own outline, a little smaller all round, so that no corner hangs over.
+    foot = soft([(3.77, -0.17), (3.77, 5.72), (-3.77, 5.72), (-3.77, -0.17)], 0.45)
+    skull = join(skull, slab(foot, 171.0, 172.1, 0.0, 2), k=0.03)
+    d.solid(hollow(skull, drum(HOLE, LEFT, -20, 20, 1.45, 0), k=0.05), "gun", coarse=0.8)
 
 
 def neck(d):
@@ -228,7 +261,7 @@ def neck(d):
     d.joints += [("neck", "z", -180, 180, "Head", "Turn left / right"), ("head", "x", -45, 40, "Head", "Look up / down"), ("head.tilt", "y", -25, 25, "Head", "Tilt left / right")]
     # On the axle, a yoke of two plates; between them a block with a round seat, and in that the motor that tilts.
     ty, tz = TILT[1:]
-    d.on("head")
+    d.on("head").called("Yoke")
     for s in (1, -1):
         d.plate([(ay - 1.9, az - 0.2), (ay - 1.0, az - 1.7), (ay + 1.0, az - 1.7), (ay + 1.9, az - 0.2), (ty + 1.8, 169.9), (ty + 1.8, 171.25, 0.35), (ty - 1.8, 171.25, 0.35), (ty - 1.8, 169.6)], 2.4 * s, 3.15 * s, "second", reach=0.9)
         for y in (ty - 1.1, ty + 1.1):
@@ -237,6 +270,7 @@ def neck(d):
     d.plate([(-2.42, 169.66, 0.1), (-2.42, tz - 0.3, 0.1), *seat, (2.42, tz - 0.3, 0.1), (2.42, 169.66, 0.1)], ty - 1.45, ty + 0.55, "steel", bevel=0.06, across=1, reach=0.2)
     for s in (1, -1):                                             # it is open in the middle at the back, where a wire goes into the motor
         d.plate([(1.3 * s, 169.66, 0.1), *[(1.55 * s * math.cos(t), tz - 1.55 * math.sin(t), 0.02) for t in np.radians(np.linspace(33, 4, 9))], (2.42 * s, tz - 0.3, 0.1), (2.42 * s, 169.66, 0.1)], ty + 0.5, ty + 1.45, "steel", bevel=0.06, across=1, reach=0.2)
+    d.called("Tilt motor")
     ribs = [(r, -1.0 + 0.25 * k + y) for k in range(8) for r, y in ((1.5, 0), (1.5, 0.15), (1.36, 0.16), (1.36, 0.24))]
     d.lathe([(0, -1.95), (1.05, -1.95), (1.05, -1.8), (1.4, -1.8), (1.5, -1.7), (1.5, -1.1), *ribs, (1.5, 1.0), (1.5, 1.05), (0, 1.05)], (0, ty, tz), BACK, "cast", 96, 0.03)
     # The back end of its casing, with an outlet for its wire cast on, slanting down and back so that it passes under the plate there.
@@ -249,7 +283,7 @@ def neck(d):
     d.lathe([(0, 1.0), (0.36, 1.0), (0.36, 1.14), (0, 1.14)], plug, down, "gun", 48, 0)
     d.lathe([(0, 1.40), (0.405, 1.40), (0.405, 1.48), *[(0.348 + 0.057 * math.cos(t), 1.48 + 0.14 * math.sin(t)) for t in np.linspace(0.2, 1.57, 8)], (0.342, 1.62), (0.342, 1.5), (0, 1.5)], plug, down, "steel", 72, 0)
     # Its shaft sticks out at both ends. The skull hangs on that with two plates, under a thick one bolted to its floor.
-    skull_(d)
+    skull_(d).called("Hanger")
     low = tz - LIFT                                               # the skull's pieces are drawn lower, see LIFT
     d.lathe([(0, -2.6), (0.62, -2.6), (0.62, 2.95), (0, 2.95)], (0, ty, low), BACK, "steel", 40, 0.03)
     eye = [(1.5 * math.cos(t), low + 1.5 * math.sin(t), 0.02) for t in np.radians(np.linspace(190, 350, 41))]
@@ -258,14 +292,18 @@ def neck(d):
         d.plate([*eye, (2.9, low + 2.0, 0.3), (2.9, low + 2.6, 0.05), (-2.9, low + 2.6, 0.05), (-2.9, low + 2.0, 0.3)], ty + (2.08 + out) * s, ty + (2.75 + out) * s, "second", bevel=0.08, across=1, reach=0.3)
         d.lathe([(0, 2.6), (1.2, 2.6), (1.2, 3.05), (0.95, 3.05), (0.95, 2.9), (0, 2.9)], (0, ty + out, low), (0, s, 0), "second", 96, 0.05)
         d.lathe([(0, 2.85), (0.9, 2.85), (0.9, 3.15), (0, 3.15)], (0, ty + out, low), (0, s, 0), "plastic", 96, 0.08)
+        # On top it has a flange. Two bolts go through that and the plate above, into the skull.
+        a, b = sorted((ty + (1.95 + out) * s, ty + (2.92 + out) * s))
+        d.plate([(3.9, a, 0.3), (3.9, b, 0.3), (-3.9, b, 0.3), (-3.9, a, 0.3)], low + 1.42, low + 1.82, "second", bevel=0.05, across=2, reach=0.2)
         for x in (3.4, -3.4):
-            screw(d, (x, ty + (2.4 + out) * s, low + 1.8), (0, 0, -1), 0.28, "cap", False)
+            screw(d, (x, ty + (2.43 + out) * s, low + 1.42), (0, 0, -1), 0.28, "cap", False)
+    d.called("Top plate")
     d.plate([(3.95, ty - 2.95), (3.95, ty + 3.3), (-3.95, ty + 3.3), (-3.95, ty - 2.95)], low + 1.8, low + 2.65, "second", bevel=0.1, across=2, reach=0.5)
-    d.solid(form(twin([(4.7, 171.8), (4.7, 170.5)]), [(5.95, 171.8), (8.9, 171.8), (8.9, 170.5), (5.95, 170.5)], None, 0.2, 0.3), "gun")
 
-    d.on("neck")
+    d.on("neck").called("Axle")
     d.lathe([(0, -4.8), (1.25, -4.8), (1.25, 4.8), (0, 4.8)], (0, ay, az), LEFT, "steel", 40, 0.08)
     d.lathe([(0, -1.05), (1.85, -1.05), (1.85, 1.05), (0, 1.05)], (0, ay, az), LEFT, "cast", 96, 0.12)
+    d.called("Spine")
     # The drum on it lies in a round seat, cut into a block that stands on the top of the spine.
     seat = [(ay + 1.90 * math.cos(t), az + 1.90 * math.sin(t), 0.02) for t in np.radians(np.linspace(184, 356, 41))]
     d.plate([(ay - 2.05, az - 2.32, 0.1), (ay - 2.3, az - 1.0), (ay - 2.3, az - 0.13, 0.15), *seat, (ay + 2.3, az - 0.13, 0.15), (ay + 2.3, az - 1.0), (ay + 2.05, az - 2.32, 0.1)], -1.3, 1.3, "steel", bevel=0.07, reach=0.4)
@@ -287,6 +325,7 @@ def neck(d):
     window = [(cy - 2.55, 162.0), (cy + 2.55, 162.0), (ay + 0.75, 164.75), (ay - 0.75, 164.75)]
     arc = np.radians(np.linspace(-50, 50, 25))
     for s in (1, -1):
+        d.called("Brackets")
         d.plate(frame_, 3.8 * s, 4.8 * s, "second", [window], bevel=0.12, reach=0.6, lean=(tilt * s, 4.3 * s, az))
         foot = [(8.25 * s * math.cos(t), cy + 8.25 * math.sin(t)) for t in arc] + [(6.0 * s * math.cos(t), cy + 6.0 * math.sin(t)) for t in arc[::-1]]
         d.plate(foot, 158.2, 159.05, "second", bevel=0.12, across=2, reach=0.4)
@@ -295,10 +334,12 @@ def neck(d):
         for y in (-3.6, -1.15, 1.15, 3.6):
             screw(d, (math.sqrt(7.42 ** 2 - y * y) * s, cy + y, 159.05), UP, 0.33, "cap", False)
         # The end of the axle: a collar square to it, and a plain black plastic cap set into that, with a thin gap around.
+        d.called("Axle")
         d.lathe([(0, 4.2), (2.1, 4.2), (2.1, 5.35), (1.72, 5.35), (1.72, 4.95), (0, 4.95)], (0, ay, az), (s, 0, 0), "second", 96, 0.07)
         d.lathe([(0, 4.9), (1.65, 4.9), (1.65, 5.6), (0, 5.6)], (0, ay, az), (s, 0, 0), "plastic", 96, 0.12)
 
     # The ring it all turns on: teeth between two flanges.
+    d.called("Toothed ring")
     d.lathe([(0, 157.35), (8.45, 157.35), (8.45, 157.95), (8.25, 158.2), (0, 158.2)], (0, cy, 0), UP, "gun", 96, 0.08)
     d.on("chest")                                                 # these two stand still
     teeth = lambda many, deep, shift, wide=0.5: lambda a, now: 1 - deep * (1 - np.clip(wide + 1.3 * np.cos(many * a + shift), 0, 1))
@@ -310,6 +351,7 @@ def neck(d):
     # The cogs of its motors, 12 teeth on the ring's 60: a tooth of the ring always meets a gap.
     m = np.array((4.5, 7.9, 0)) * 9.50 / math.hypot(4.5, 7.9) + (0, cy, 0)
     where = math.atan2(7.9, 4.5)
+    d.called("Turning motors")
     d.gear("cog.L", "neck", (m[0], m[1], 156.8), 5)
     d.on("cog.L")
     d.lathe([(0, 156.35), (1.72, 156.35), (1.72, 157.3), (0, 157.3)], m, UP, "brass", 240, 0.02, poly=teeth(12, 0.26, math.pi - 72 * where, 0.40))
@@ -333,9 +375,11 @@ def neck(d):
 
     # The throat: plates like a lobster's, one over the next, each bolted from both sides to two steel rails. The rails sit on
     # the axle and stand on the ring.
+    d.called("Throat rails")
     rail = [(ay - 1.95, az + 0.6, 0.9), (ay - 1.2, az + 1.5, 0.9), (ay + 1.2, az + 1.5, 0.9), (ay + 1.9, az, 0.9), (ay + 0.8, az - 1.9, 0.9), (0.55, 165.3), (-2.15, 158.9, 0.1), (-1.6, 158.2, 0.05), (-4.1, 158.2, 0.05), (-3.5, 158.9, 0.1), (-0.75, 165.6)]
     for s in (1, -1):
         d.plate(rail, 1.6 * s, 1.95 * s, "steel", bevel=0.06, lean=(math.atan(0.19) * s, 1.78 * s, az))
+    d.called("Throat plates")
     for k in range(5):
         z, w, y = 166.6 - 1.95 * k, 2.75 + 0.36 * k, -1.7 - 0.72 * k
         plate = form(twin([(w - 0.5, z + 1.2), (w, z + 0.4), (w, z - 0.9), (w - 0.8, z - 1.45)]), [(y - 0.2, z + 1.2), (y - 1.25, z - 1.2), (y - 1.1, z - 1.5), (y - 0.2, z - 1.3), (y + 2.6, z - 1.0), (y + 2.6, z + 1.2)],
@@ -350,6 +394,7 @@ def neck(d):
 
     # Its cables: side by side from the ring to the block under the skull. One brace holds them to the spine, one to that block;
     # between the two they hang loose in a bow, long enough for the head to nod.
+    d.called("Cables")
     looks_ = ("wire3", "wire2", "wire0", "wire3", "wire4", "wire3")
     for k, look in enumerate(looks_):
         x, r, bow = (k - 2.5) * 0.92, 0.42 if look == "wire0" else 0.33, (0.985, 1.015, 0.99, 1.02, 0.985, 1.01)[k]
@@ -360,6 +405,7 @@ def neck(d):
             d.cable(f"cable{k}", "neck", (x, 6.95, 162.6), "head.tilt", (x, 7.2, 169.55 + LIFT), BACK, 14.6 * bow, r, look)
         d.on("neck").sweep([(x, 6.95, 162.65), (x, 6.95, 162.2), (x, 7.05, 161.3), (x, 7.25, 160.4), (x, 7.3, 159.8), (x, 7.3, 159.2)], r, look, 32)
         d.lathe([(0, -1.3), (r * 1.35, -1.3), (r * 1.35, 0.2), (r * 1.1, 0.5), (0, 0.5)], (x, 7.3, 159.3), UP, "steel", 48, 0.04)
+    d.called("Cable clamps")
     d.beam((0, 7.35, 158.4), (3.5, 0.75, 0.35), "gun", UP, BACK, 0.1)
     for bone, y, z in (("neck", 6.95, 162.6), ("head.tilt", 7.2, 169.55)):
         d.on(bone)
