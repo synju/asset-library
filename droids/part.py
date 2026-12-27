@@ -11,6 +11,7 @@ one look: first number, how many), `screens`. Corners are measured from the midd
 """
 
 import json
+import shutil
 import struct
 import sys
 from pathlib import Path
@@ -21,6 +22,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import rescue  # noqa: E402
+import version  # noqa: E402
 
 ALL = {"hask": rescue}
 CORNER = np.dtype([("at", "<f4", 3), ("way", "<i2", 2), ("edges", "<f4", 2), ("more", "<u4"), ("shade", "<u2", 2)])
@@ -127,8 +129,11 @@ def write(d, rig, path):
 
 
 droid, *names = sys.argv[sys.argv.index("--") + 1:]
-folder = HERE / "parts" / droid
-folder.mkdir(parents=True, exist_ok=True)
+# Always into its newest version, the older ones stay as they are: see version.py. The code it was made with is kept beside it.
+folder = version.newest(HERE / "parts" / droid)
+(folder / "code").mkdir(parents=True, exist_ok=True)
+for one in (*HERE.glob("*.py"), *(HERE.parent / "heads").glob("droid_*.py")):
+    shutil.copy2(one, folder / "code")
 for name in names or ALL[droid].PARTS:
     bpy.ops.wm.read_factory_settings(use_empty=True)
     one = ALL[droid].part(name)

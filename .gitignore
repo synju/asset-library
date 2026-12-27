@@ -1,6 +1,6 @@
 # Made from the rest, see README.md
 /parts/
-/droids/parts/
+*.part
 __pycache__/
 *.so
 *.new

@@ -97,7 +97,8 @@ room = shuffle.make("Workshop", 7)       # the same number always gives the same
 - `droids/delivery.py` is Kuri, the courier. A new droid is a file like it.
 
 **The viewer:** `droids/view` shows a droid in our own viewer, `model_viewer` of the engine (`~/Projects/engine`). Middle mouse
-turns, the wheel zooms, shift + middle mouse moves, A and D turn the head, W and S tilt both antennas back and forward, Q and E tilt them in and out, the arrows up and down make the head nod, left and right tilt it to the sides (the panel has sliders for these), R goes back to the start, F is full screen. Each section is a file in `droids/parts/hask/`, made with
+turns, the wheel zooms, shift + middle mouse moves, A and D turn the head, W and S tilt both antennas back and forward, Q and E tilt them in and out, the arrows up and down make the head nod, left and right tilt it to the sides (the panel has sliders for these), R goes back to the start, F is full screen. A droid has versions, `droids/parts/hask/1/`, `2/` and so on, which the viewer lists under its sliders: only the newest is ever changed,
+and `python3 droids/version.py hask` starts the next one. Each keeps the code it was made with in `code/`, and in `name` what it is called if it was renamed in the viewer. Each section is a file in it, made with
 `blender -b --factory-startup -P droids/part.py -- hask face` (no names: all of them); the viewer swaps it in while it
 runs. A new section goes into `PARTS` in the droid's own file.
 What is in such a `.part` file is written at the top of `droids/part.py`. A new material needs its line in `look_of` there.
