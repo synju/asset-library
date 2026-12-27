@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Puts the packed parts and the droids' viewer files on GitHub, as the files of the release "parts". Others get them from there with
+# drone-nn/setup, so that they need no Blender. Run it after packing. Needs gh, logged in, and zstd.
+set -euo pipefail
+cd "$(dirname "$0")"
+PYTHONDONTWRITEBYTECODE=1 "${PYTHON:-../neural-networks/drone-nn/.venv/bin/python}" -c "import pack, sys; sys.exit(0 if pack.current() else 'The parts are out of date: blender -b --factory-startup -P pack.py')"
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+tar --exclude=.lock --owner=0 --group=0 --numeric-owner -c parts | zstd -q -6 -T4 -o "$work/parts.tar.zst"
+find droids/parts -name '*.part' -print0 | sort -z | tar --null -T - --owner=0 --group=0 --numeric-owner -c | zstd -q -6 -T4 -o "$work/droids.tar.zst"
+ls -l "$work"
+gh release view parts >/dev/null 2>&1 || gh release create parts --title "Packed parts" --notes "Made from the models by pack.py, for making rooms without Blender. drone-nn/setup downloads them."
+gh release upload parts "$work"/*.tar.zst --clobber

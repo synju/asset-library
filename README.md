@@ -1,6 +1,8 @@
 # Asset library
 
 Realistic Blender models, textures and lighting, shared by all projects.
+How to set it all up, and how to contribute: [CONTRIBUTING.md of drone-nn](https://github.com/synju/drone-nn/blob/main/CONTRIBUTING.md).
+
 Units are metres, z is up, and a model's front faces -y.
 
 - `library.blend` holds every shape, one collection per model, marked as assets.
@@ -10,7 +12,7 @@ Units are metres, z is up, and a model's front faces -y.
 ## Use it from a script
 
 ```python
-import sys; sys.path.insert(0, "/home/synju/Projects/asset-library")
+import os, sys; sys.path.insert(0, os.path.expanduser("~/Projects/asset-library"))
 import kit, bench_items, more_bench      # the files with the models you want
 thing = kit.build("Mug", 2)              # third mug
 thing = kit.build("Mug", 2, look=7)      # the same mug in other textures, any number
@@ -68,7 +70,7 @@ room = shuffle.make("Workshop", 7)       # the same number always gives the same
 - `workshop.py` furnishes a workshop: each room has a job (main, store, office, corridor) and gets what belongs there.
   Furniture stays out of the walkways from the door to every room and bench; a few loose things break the rules, more in a messy place.
 - A new kind of room is a function like `furnish` in `workshop.py`, added to `KINDS` in `plan.py`.
-- `pack.py` saves every item ready made in `parts/`, about 8 minutes and 2 GB. `shuffle.py` and `live.py` run it by themselves after a model changed; for training alone, run `blender -b --factory-startup -P pack.py`.
+- `pack.py` saves every item ready made in `parts/`, about 8 minutes and 2 GB. The packed ones are also online, as files of the release "parts"; `share_parts` puts new ones there. `shuffle.py` and `live.py` run it by themselves after a model changed; for training alone, run `blender -b --factory-startup -P pack.py`.
 - `sketch.py` makes walls, floors and ceilings without Blender. They may only use `box`, `rod` and `panel`.
 - `fast/fast.c` does the fitting, lasers and touching, `fast/light.c` evens out the light. `fast/build` compiles it.
 - `live.py` turns a room into files for real-time viewing, with its soft light worked out for every time of day at once, in about 10 to 20 s. Its first lines say how.
