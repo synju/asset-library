@@ -66,11 +66,12 @@ def fence(m, v, part=0):
         for z in (0.35, 1.55):
             m.box((PANEL - 0.06, 0.04, 0.05), (0, 0.022, z), iron, 0.003)
         sheet = scan("corrugated_iron_02", 2.7, value=1.5, metal=0.5, family="outer sheet")
-        for x, z in ((-0.5, 0.03), (0.5, 0.05)):
-            m.box((1.03, 0.01, 1.86), (x, -0.006 - (x > 0) * 0.011, z), sheet, 0)
+        # The second one lies on the first, and both end at the same height.
+        for x in (-0.5, 0.5):
+            m.box((1.06, 0.004, 1.86), (x, -0.004 * (x > 0), 0.03), sheet, 0)
         for x in (-0.85, -0.4, 0.05, 0.45, 0.9):
             for z in (0.375, 1.575):
-                m.rod(0.012, 0.008, (x, -0.024, z), iron, "y", sides=10)
+                m.rod(0.012, 0.008, (x, -0.008, z), iron, "y", sides=10)
     elif kind == "palisade":
         iron = paint("palisade", (0.4, 0.42, 0.43), 0.45, 0.6)
         m.box((0.1, 0.06, 2.1), (-half, 0.05, -0.1), iron, 0.003)
