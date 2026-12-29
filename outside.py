@@ -81,8 +81,8 @@ def outer_wall(m, v, width=3.0, height=3.0, holes=(), corners=(1, 1), tops=(), s
             m.box((w + 0.2, 0.034, 0.1), (x, FACE + 0.011, hz + h - 0.003), trim, 0.002)
         elif v in (0, 1, 8, 5):                   # a lintel
             m.box((w + 0.34, 0.03, 0.15), (x, FACE - 0.009, hz + h - 0.002), concrete(), 0.002)
-        if door:                                  # over the joint between floor and ground
-            m.box((w - 0.004, SKIN + 0.012, 0.03), (x, middle + 0.004, hz - 0.03), concrete(0.8), 0.002)
+        if door:                                  # over the joint between floor and ground, and 3 mm above both
+            m.box((w - 0.004, SKIN + 0.012, 0.03), (x, middle + 0.004, hz - 0.027), concrete(0.8), 0.002)
         else:
             m.box((w + 0.1, 0.145, 0.045), (x, FACE - 0.022, hz - 0.043), concrete() if not (sheet or boards) else trim, 0.003)
 

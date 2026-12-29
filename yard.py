@@ -40,8 +40,9 @@ def free(face, a, b, low, high, gap=0.06):
 VENTS = ((1.9, 2.2), (1.8, 2.2), (1.5, 2.0), (0.35, 0.5), (1.2, 1.5))            # how high each kind of vent sits
 
 
-def hang(room, face, name, along, z, v=None, standing=False, must=False):
-    """Puts it there if there is space. standing: on the ground, z is ignored."""
+def hang(room, face, name, along, z, v=None, standing=False, must=False, lift=0.0):
+    """Puts it there if there is space. standing: on the ground, z is ignored. lift: how much
+    higher than the ground, for what is sunk into it."""
     v = room.pick(name) if v is None else v
     part = room.parts.parts[room.parts.number[name, v, ()]]
     (x0, _, z0), (x1, y1, z1) = part["low"], part["high"]
@@ -51,7 +52,7 @@ def hang(room, face, name, along, z, v=None, standing=False, must=False):
         return None
     face.taken.append((a, b, low, high))
     item = room.new(name, v)
-    room.put(item, place(face, along, -0.0115 if standing else z, max(y1, 0) + 0.02 if standing else 0.0))
+    room.put(item, place(face, along, -0.0115 + lift if standing else z, max(y1, 0) + 0.02 if standing else 0.0))
     return item
 
 
@@ -99,7 +100,7 @@ def dress(room, faces, pipes):
                 if rng.random() < 0.6:
                     hang(room, face, "Bench", middle - way * (near + rng.uniform(0.6, 0.9)), 0, standing=True)
             elif what == "Roll-up door":
-                hang(room, face, "Drain", middle, 0, standing=True, must=True)
+                hang(room, face, "Drain", middle, 0, standing=True, must=True, lift=0.011)      # the ground has no hole for it
                 if room.high > 2.75 and not covered:
                     for off in (-0.7, 0.7) if rng.random() < 0.4 else (0,):
                         hang(room, face, "Outside lamp", middle + off, tall + 0.36, rng.choice((1, 2)), must=True)
