@@ -1,0 +1,1066 @@
+{
+ "Tree 0": {
+  "wood": [
+   {
+    "bark": "jacaranda_tree_branches",
+    "corners": 37005,
+    "far": 2625
+   },
+   {
+    "bark": "jacaranda_tree_trunk",
+    "corners": 13047,
+    "far": 528
+   }
+  ],
+  "leaves": 40000,
+  "from": [
+   -3.719562768760555,
+   -2.777448635771843,
+   0.6698848754589295
+  ],
+  "span": 7.0493045366597,
+  "picture": "jacaranda_tree_leaves",
+  "tint": [
+   1,
+   1,
+   1
+  ],
+  "flower": null,
+  "foot": true
+ },
+ "Tree 1": {
+  "wood": [
+   {
+    "bark": "island_tree_01",
+    "corners": 4278,
+    "far": 195
+   },
+   {
+    "bark": "island_tree_01_branches",
+    "corners": 61740,
+    "far": 2469
+   }
+  ],
+  "leaves": 40000,
+  "from": [
+   -2.296616070716301,
+   -2.1569380534418885,
+   0.5918870445806839
+  ],
+  "span": 4.614518199842578,
+  "picture": "island_leaves",
+  "tint": [
+   1.15,
+   1.1,
+   0.9
+  ],
+  "flower": null,
+  "foot": true
+ },
+ "Tree 2": {
+  "wood": [
+   {
+    "bark": "tree_small_02_branches",
+    "corners": 32343,
+    "far": 1290
+   },
+   {
+    "bark": "tree_small_02_trunk",
+    "corners": 9648,
+    "far": 381
+   }
+  ],
+  "leaves": 25162,
+  "from": [
+   -1.126141527319077,
+   -2.547619980365457,
+   1.3090885991196315
+  ],
+  "span": 3.7519681083007903,
+  "picture": "tree_small_02_leaves",
+  "tint": [
+   1,
+   1,
+   1
+  ],
+  "flower": null
+ },
+ "Tree 3": {
+  "wood": [
+   {
+    "bark": "searsia_burchellii",
+    "corners": 42000,
+    "far": 1677
+   }
+  ],
+  "leaves": 24000,
+  "from": [
+   -1.6223026779041274,
+   -1.2546770096949964,
+   0.1596092225019202
+  ],
+  "span": 3.241178129145391,
+  "picture": "searsia_burchellii_leaves",
+  "tint": [
+   1,
+   1.05,
+   0.9
+  ],
+  "flower": null
+ },
+ "Tree 4": {
+  "wood": [
+   {
+    "bark": "island_tree_03",
+    "corners": 1560,
+    "far": 258
+   },
+   {
+    "bark": "island_tree_03_branches",
+    "corners": 46479,
+    "far": 1854
+   }
+  ],
+  "leaves": 24000,
+  "from": [
+   -0.1039610165208737,
+   -1.2346426519519103,
+   0.1766439123536134
+  ],
+  "span": 2.258633216255929,
+  "picture": "island_leaves",
+  "tint": [
+   0.85,
+   1,
+   0.8
+  ],
+  "flower": null,
+  "foot": true
+ },
+ "Tree 6": {
+  "wood": [
+   {
+    "bark": "fir_sapling_medium_branches",
+    "corners": 14835,
+    "far": 588
+   },
+   {
+    "bark": "fir_sapling_medium_branches_dead",
+    "corners": 3162,
+    "far": 177
+   }
+  ],
+  "leaves": 24000,
+  "from": [
+   -1.5079788593963386,
+   -1.6096049602917362,
+   0.34986803616884327
+  ],
+  "span": 4.888251317746923,
+  "picture": "fir_sapling_medium_leaves",
+  "tint": [
+   1,
+   1,
+   1
+  ],
+  "flower": null
+ },
+ "Tree 7": {
+  "wood": [
+   {
+    "bark": "searsia_burchellii",
+    "corners": 23997,
+    "far": 960
+   }
+  ],
+  "leaves": 6863,
+  "from": [
+   -0.9529863898469052,
+   -1.0612417256159739,
+   0.1922924254075907
+  ],
+  "span": 2.0976392493219223,
+  "picture": "searsia_burchellii_leaves",
+  "tint": [
+   1.1,
+   1.1,
+   0.9
+  ],
+  "flower": null
+ },
+ "Tree 8": {
+  "wood": [
+   {
+    "bark": "island_tree_02",
+    "corners": 5190,
+    "far": 222
+   },
+   {
+    "bark": "island_tree_02_branches",
+    "corners": 60957,
+    "far": 2436
+   }
+  ],
+  "leaves": 9000,
+  "from": [
+   -1.621224577631504,
+   -2.6171687873852365,
+   1.1063769153305887
+  ],
+  "span": 3.587888983605468,
+  "picture": "island_leaves",
+  "tint": [
+   1.8,
+   1.15,
+   0.8
+  ],
+  "flower": null,
+  "foot": true
+ },
+ "Bush 0": {
+  "wood": [
+   {
+    "bark": "searsia_lucida",
+    "corners": 14997,
+    "far": 600
+   }
+  ],
+  "leaves": 3960,
+  "from": [
+   -0.37918390875904834,
+   -0.2900847790415136,
+   0.09265583788272463
+  ],
+  "span": 0.7299551815586605,
+  "picture": "searsia_lucida_leaves",
+  "tint": [
+   1,
+   1,
+   1
+  ],
+  "flower": null
+ },
+ "Bush 1": {
+  "wood": [
+   {
+    "bark": "didelta_spinosa",
+    "corners": 6024,
+    "far": 426
+   }
+  ],
+  "leaves": 1656,
+  "from": [
+   -0.34571463647590434,
+   -0.42347291467337106,
+   0.2714906735938244
+  ],
+  "span": 0.9308947749025376,
+  "picture": "didelta_spinosa_leaves",
+  "tint": [
+   0.56,
+   0.66,
+   0.54
+  ],
+  "flower": null,
+  "broad": true
+ },
+ "Bush 2": {
+  "wood": [
+   {
+    "bark": "searsia_lucida",
+    "corners": 5502,
+    "far": 300
+   }
+  ],
+  "leaves": 344,
+  "from": [
+   -0.2156031352593189,
+   -0.13239965778338073,
+   0.040767367540615974
+  ],
+  "span": 0.439376182487962,
+  "picture": "searsia_lucida_leaves",
+  "tint": [
+   1.5,
+   1.4,
+   1
+  ],
+  "flower": null
+ },
+ "Bush 3": {
+  "wood": [
+   {
+    "bark": "searsia_lucida",
+    "corners": 18000,
+    "far": 714
+   }
+  ],
+  "leaves": 5280,
+  "from": [
+   -0.37768949740532176,
+   -0.5210370882691109,
+   0.14516159528782133
+  ],
+  "span": 0.9436230424709122,
+  "picture": "searsia_lucida_leaves",
+  "tint": [
+   1.2,
+   1.15,
+   1.3
+  ],
+  "flower": null
+ },
+ "Bush 4": {
+  "wood": [
+   {
+    "bark": "searsia_lucida",
+    "corners": 11997,
+    "far": 480
+   }
+  ],
+  "leaves": 2970,
+  "from": [
+   -0.2611321256970924,
+   -0.23792828067955515,
+   0.09249987238989141
+  ],
+  "span": 0.5604490750660145,
+  "picture": "searsia_lucida_leaves",
+  "tint": [
+   3.0,
+   0.55,
+   0.8
+  ],
+  "flower": null
+ },
+ "Bush 5": {
+  "wood": [
+   {
+    "bark": "didelta_spinosa",
+    "corners": 6378,
+    "far": 663
+   }
+  ],
+  "leaves": 4102,
+  "from": [
+   -0.5369744017840353,
+   -0.642708546835327,
+   0.2738056757262897
+  ],
+  "span": 1.3151184892318954,
+  "picture": "didelta_spinosa_leaves",
+  "tint": [
+   0.62,
+   0.72,
+   0.56
+  ],
+  "flower": null,
+  "broad": true
+ },
+ "Bush 6": {
+  "wood": [
+   {
+    "bark": "searsia_lucida",
+    "corners": 10497,
+    "far": 420
+   }
+  ],
+  "leaves": 3960,
+  "from": [
+   -0.39288935124431495,
+   -0.3005697710550624,
+   0.09600484407125687
+  ],
+  "span": 0.7563391037836722,
+  "picture": "searsia_lucida_leaves",
+  "tint": [
+   0.9,
+   1,
+   0.9
+  ],
+  "flower": [
+   [
+    0.16,
+    0.2,
+    0.62
+   ],
+   0.35
+  ]
+ },
+ "Bush 7": {
+  "wood": [
+   {
+    "bark": "searsia_lucida",
+    "corners": 18000,
+    "far": 720
+   }
+  ],
+  "leaves": 4938,
+  "from": [
+   -0.39034036226704677,
+   -0.341601513615268,
+   0.10233983906962754
+  ],
+  "span": 0.9718950051471833,
+  "picture": "searsia_lucida_leaves",
+  "tint": [
+   0.8,
+   0.95,
+   0.8
+  ],
+  "flower": [
+   [
+    0.6,
+    0.03,
+    0.04
+   ],
+   0.22
+  ]
+ },
+ "Bush 8": {
+  "wood": [
+   {
+    "bark": "searsia_lucida",
+    "corners": 7497,
+    "far": 300
+   }
+  ],
+  "leaves": 1424,
+  "from": [
+   -0.3705223088608236,
+   -0.22466237849794202,
+   0.1589762821966905
+  ],
+  "span": 0.758450261963716,
+  "picture": "searsia_lucida_leaves",
+  "tint": [
+   0.9,
+   1,
+   0.8
+  ],
+  "flower": [
+   [
+    0.75,
+    0.16,
+    0.36
+   ],
+   0.55
+  ]
+ },
+ "Hedge 0": {
+  "wood": [
+   {
+    "bark": null,
+    "corners": 36
+   }
+  ],
+  "leaves": 13920,
+  "from": [
+   -0.7499849995592485,
+   -0.3711473179522607,
+   0.03
+  ],
+  "span": 1.4999412251752005,
+  "picture": "searsia_lucida_leaves",
+  "tint": [
+   0.62,
+   0.82,
+   0.62
+  ],
+  "flower": null
+ },
+ "Hedge 1": {
+  "wood": [
+   {
+    "bark": null,
+    "corners": 36
+   }
+  ],
+  "leaves": 12558,
+  "from": [
+   -0.7498693664689695,
+   -0.3097599434909572,
+   0.03
+  ],
+  "span": 1.4998291212226529,
+  "picture": "island_leaves",
+  "tint": [
+   0.85,
+   0.95,
+   0.75
+  ],
+  "flower": null
+ },
+ "Hedge 2": {
+  "wood": [
+   {
+    "bark": null,
+    "corners": 36
+   }
+  ],
+  "leaves": 15642,
+  "from": [
+   -0.749913776598519,
+   -0.3099314770556516,
+   0.03
+  ],
+  "span": 1.4998756441527517,
+  "picture": "searsia_lucida_leaves",
+  "tint": [
+   1.0,
+   1.1,
+   0.7
+  ],
+  "flower": null
+ },
+ "Hedge 3": {
+  "wood": [
+   {
+    "bark": null,
+    "corners": 36
+   }
+  ],
+  "leaves": 17400,
+  "from": [
+   -0.7499769157025631,
+   -0.46415689873232185,
+   0.030884263175198323
+  ],
+  "span": 1.5676909280602906,
+  "picture": "searsia_lucida_leaves",
+  "tint": [
+   0.62,
+   0.82,
+   0.62
+  ],
+  "flower": null
+ },
+ "Hedge 4": {
+  "wood": [
+   {
+    "bark": null,
+    "corners": 36
+   }
+  ],
+  "leaves": 14850,
+  "from": [
+   -0.7498461705207988,
+   -0.4642959796773762,
+   0.03047460125992626
+  ],
+  "span": 1.5285534972315356,
+  "picture": "island_leaves",
+  "tint": [
+   0.85,
+   0.95,
+   0.75
+  ],
+  "flower": null
+ },
+ "Hedge 5": {
+  "wood": [
+   {
+    "bark": null,
+    "corners": 36
+   }
+  ],
+  "leaves": 19404,
+  "from": [
+   -0.7497927193212377,
+   -0.48226764506335423,
+   0.03007276835978691
+  ],
+  "span": 1.4996583381285498,
+  "picture": "searsia_lucida_leaves",
+  "tint": [
+   1.0,
+   1.1,
+   0.7
+  ],
+  "flower": null
+ },
+ "Tree 5": {
+  "wood": [
+   {
+    "bark": null,
+    "corners": 432
+   }
+  ],
+  "leaves": 20847,
+  "from": [
+   -0.6335563007364388,
+   -0.6485831875355205,
+   0.19284463726579726
+  ],
+  "span": 4.725813992667829,
+  "picture": "tree_small_02_leaves",
+  "tint": [
+   0.75,
+   0.9,
+   0.8
+  ],
+  "flower": null
+ },
+ "Hedge 0 b": {
+  "wood": [
+   {
+    "bark": null,
+    "corners": 36
+   }
+  ],
+  "leaves": 13920,
+  "from": [
+   -0.7499636071444007,
+   -0.39302793508092104,
+   0.03
+  ],
+  "span": 1.499192994010706,
+  "picture": "searsia_lucida_leaves",
+  "tint": [
+   0.62,
+   0.82,
+   0.62
+  ],
+  "flower": null
+ },
+ "Hedge 0 short": {
+  "wood": [
+   {
+    "bark": null,
+    "corners": 36
+   }
+  ],
+  "leaves": 4640,
+  "from": [
+   -0.24997284425057664,
+   -0.3332913653667409,
+   0.03
+  ],
+  "span": 1.3002656691647165,
+  "picture": "searsia_lucida_leaves",
+  "tint": [
+   0.62,
+   0.82,
+   0.62
+  ],
+  "flower": null
+ },
+ "Hedge 0 end": {
+  "wood": [],
+  "leaves": 3340,
+  "from": [
+   -0.14,
+   -0.3097793275699058,
+   0.03
+  ],
+  "span": 1.2596956294463957,
+  "picture": "searsia_lucida_leaves",
+  "tint": [
+   0.62,
+   0.82,
+   0.62
+  ],
+  "flower": null
+ },
+ "Hedge 1 b": {
+  "wood": [
+   {
+    "bark": null,
+    "corners": 36
+   }
+  ],
+  "leaves": 12558,
+  "from": [
+   -0.7499922638525827,
+   -0.3778293825090724,
+   0.03
+  ],
+  "span": 1.4999087056149196,
+  "picture": "island_leaves",
+  "tint": [
+   0.85,
+   0.95,
+   0.75
+  ],
+  "flower": null
+ },
+ "Hedge 1 short": {
+  "wood": [
+   {
+    "bark": null,
+    "corners": 36
+   }
+  ],
+  "leaves": 4186,
+  "from": [
+   -0.24975223831932875,
+   -0.34346094999594345,
+   0.03
+  ],
+  "span": 1.2764960706972888,
+  "picture": "island_leaves",
+  "tint": [
+   0.85,
+   0.95,
+   0.75
+  ],
+  "flower": null
+ },
+ "Hedge 1 end": {
+  "wood": [],
+  "leaves": 3017,
+  "from": [
+   -0.14,
+   -0.309875340709925,
+   0.03
+  ],
+  "span": 1.2699877826901498,
+  "picture": "island_leaves",
+  "tint": [
+   0.85,
+   0.95,
+   0.75
+  ],
+  "flower": null
+ },
+ "Hedge 2 b": {
+  "wood": [
+   {
+    "bark": null,
+    "corners": 36
+   }
+  ],
+  "leaves": 15642,
+  "from": [
+   -0.7499847953718405,
+   -0.3726152426763554,
+   0.03
+  ],
+  "span": 1.4999665228828563,
+  "picture": "searsia_lucida_leaves",
+  "tint": [
+   1.0,
+   1.1,
+   0.7
+  ],
+  "flower": null
+ },
+ "Hedge 2 short": {
+  "wood": [
+   {
+    "bark": null,
+    "corners": 36
+   }
+  ],
+  "leaves": 5214,
+  "from": [
+   -0.24991721395220107,
+   -0.3099786573832922,
+   0.03
+  ],
+  "span": 1.261198696915477,
+  "picture": "searsia_lucida_leaves",
+  "tint": [
+   1.0,
+   1.1,
+   0.7
+  ],
+  "flower": null
+ },
+ "Hedge 2 end": {
+  "wood": [],
+  "leaves": 3746,
+  "from": [
+   -0.14,
+   -0.30988869021960186,
+   0.03
+  ],
+  "span": 1.2398318165353208,
+  "picture": "searsia_lucida_leaves",
+  "tint": [
+   1.0,
+   1.1,
+   0.7
+  ],
+  "flower": null
+ },
+ "Hedge 3 b": {
+  "wood": [
+   {
+    "bark": null,
+    "corners": 36
+   }
+  ],
+  "leaves": 17400,
+  "from": [
+   -0.7499038064914234,
+   -0.4898828969378085,
+   0.03093229426520925
+  ],
+  "span": 1.572115227603416,
+  "picture": "searsia_lucida_leaves",
+  "tint": [
+   0.62,
+   0.82,
+   0.62
+  ],
+  "flower": null
+ },
+ "Hedge 3 short": {
+  "wood": [
+   {
+    "bark": null,
+    "corners": 36
+   }
+  ],
+  "leaves": 5800,
+  "from": [
+   -0.24994773301499468,
+   -0.4946028538226001,
+   0.03108587446965443
+  ],
+  "span": 1.5253000430373653,
+  "picture": "searsia_lucida_leaves",
+  "tint": [
+   0.62,
+   0.82,
+   0.62
+  ],
+  "flower": null
+ },
+ "Hedge 3 end": {
+  "wood": [],
+  "leaves": 5385,
+  "from": [
+   -0.14,
+   -0.4598559397810671,
+   0.031193880431013534
+  ],
+  "span": 1.5085037352450135,
+  "picture": "searsia_lucida_leaves",
+  "tint": [
+   0.62,
+   0.82,
+   0.62
+  ],
+  "flower": null
+ },
+ "Hedge 4 b": {
+  "wood": [
+   {
+    "bark": null,
+    "corners": 36
+   }
+  ],
+  "leaves": 14850,
+  "from": [
+   -0.7499766959602172,
+   -0.5176462482620263,
+   0.030408811743902326
+  ],
+  "span": 1.5317006433897404,
+  "picture": "island_leaves",
+  "tint": [
+   0.85,
+   0.95,
+   0.75
+  ],
+  "flower": null
+ },
+ "Hedge 4 short": {
+  "wood": [
+   {
+    "bark": null,
+    "corners": 36
+   }
+  ],
+  "leaves": 4950,
+  "from": [
+   -0.249912534840538,
+   -0.49611412964700957,
+   0.031664572117974736
+  ],
+  "span": 1.5137142392253948,
+  "picture": "island_leaves",
+  "tint": [
+   0.85,
+   0.95,
+   0.75
+  ],
+  "flower": null
+ },
+ "Hedge 4 end": {
+  "wood": [],
+  "leaves": 4585,
+  "from": [
+   -0.14,
+   -0.4599413824107914,
+   0.030943806629510087
+  ],
+  "span": 1.488783693352055,
+  "picture": "island_leaves",
+  "tint": [
+   0.85,
+   0.95,
+   0.75
+  ],
+  "flower": null
+ },
+ "Hedge 5 b": {
+  "wood": [
+   {
+    "bark": null,
+    "corners": 36
+   }
+  ],
+  "leaves": 19404,
+  "from": [
+   -0.7498806333369304,
+   -0.4599631736120992,
+   0.030036690679942687
+  ],
+  "span": 1.5052781683602063,
+  "picture": "searsia_lucida_leaves",
+  "tint": [
+   1.0,
+   1.1,
+   0.7
+  ],
+  "flower": null
+ },
+ "Hedge 5 short": {
+  "wood": [
+   {
+    "bark": null,
+    "corners": 36
+   }
+  ],
+  "leaves": 6468,
+  "from": [
+   -0.24999256437604278,
+   -0.49948058960781716,
+   0.030127118190282843
+  ],
+  "span": 1.4915850203018324,
+  "picture": "searsia_lucida_leaves",
+  "tint": [
+   1.0,
+   1.1,
+   0.7
+  ],
+  "flower": null
+ },
+ "Hedge 5 end": {
+  "wood": [],
+  "leaves": 5977,
+  "from": [
+   -0.14,
+   -0.45997038321790085,
+   0.03019722451120667
+  ],
+  "span": 1.4694488984007812,
+  "picture": "searsia_lucida_leaves",
+  "tint": [
+   1.0,
+   1.1,
+   0.7
+  ],
+  "flower": null
+ },
+ "Fallen leaves 0": {
+  "wood": [],
+  "leaves": 60,
+  "from": [
+   -0.4815612616416675,
+   -0.46260612291118375,
+   0.0040398215647542346
+  ],
+  "span": 0.9237224051626338,
+  "picture": "island_leaves",
+  "tint": [
+   2.6,
+   1.05,
+   0.7
+  ],
+  "flower": [
+   [
+    0.62,
+    0.36,
+    0.09
+   ],
+   0.38
+  ]
+ },
+ "Fallen leaves 1": {
+  "wood": [],
+  "leaves": 130,
+  "from": [
+   -0.7383502882312937,
+   -0.6940496575157801,
+   0.004004892359173185
+  ],
+  "span": 1.4505792844060368,
+  "picture": "island_leaves",
+  "tint": [
+   2.6,
+   1.05,
+   0.7
+  ],
+  "flower": [
+   [
+    0.62,
+    0.36,
+    0.09
+   ],
+   0.38
+  ]
+ },
+ "Fallen leaves 2": {
+  "wood": [],
+  "leaves": 200,
+  "from": [
+   -0.960153344196754,
+   -0.9601890073238707,
+   0.004077378311660671
+  ],
+  "span": 1.9099203178766908,
+  "picture": "island_leaves",
+  "tint": [
+   2.6,
+   1.05,
+   0.7
+  ],
+  "flower": [
+   [
+    0.62,
+    0.36,
+    0.09
+   ],
+   0.38
+  ]
+ },
+ "Fallen leaves 3": {
+  "wood": [],
+  "leaves": 110,
+  "from": [
+   -0.4418754595281339,
+   -0.4200370043284023,
+   0.004000067372640962
+  ],
+  "span": 0.8628802313551818,
+  "picture": "island_leaves",
+  "tint": [
+   2.6,
+   1.05,
+   0.7
+  ],
+  "flower": [
+   [
+    0.62,
+    0.36,
+    0.09
+   ],
+   0.38
+  ]
+ }
+}

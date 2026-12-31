@@ -8,6 +8,7 @@ Units are metres, z is up, and a model's front faces -y.
 - `library.blend` holds every shape, one collection per model, marked as assets.
 - `previews/` shows what there is.
 - `textures/` are Poly Haven scans (CC0). `get_textures.py` downloads them again.
+- `grown/` holds trees, bushes, hedges and fallen leaves for viewing in real time, made from Poly Haven scans (CC0). `plants.json` lists them, each has its shapes in a `.bin` file, and `grown/bake/` has the scripts that make them. SimLAB draws them where a plot has a plant of the same name, and in forests. `plants.py` and `pack.py` do not use them.
 
 ## Use it from a script
 
